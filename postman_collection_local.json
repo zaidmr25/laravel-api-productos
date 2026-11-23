@@ -1,0 +1,230 @@
+{
+	"info": {
+		"_postman_id": "8c26c526-0044-4552-8739-677746c672c6-local",
+		"name": "API RESTful Productos - LOCAL (localhost:8000)",
+		"description": "Colección de pruebas para la API RESTful de Productos en entorno local (http://127.0.0.1:8000).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. GET - Obtener todos los productos (200 OK)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/v1/productos",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"productos"
+					]
+				},
+				"description": "Obtiene la lista completa de productos mediante Eloquent ORM. Retorna 200 OK."
+			},
+			"response": []
+		},
+		{
+			"name": "2. GET - Obtener producto por ID (200 OK)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/v1/productos/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"productos",
+						"1"
+					]
+				},
+				"description": "Obtiene un producto específico existente. Retorna 200 OK."
+			},
+			"response": []
+		},
+		{
+			"name": "2.1 GET - Producto no encontrado (404 Not Found)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/v1/productos/9999",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"productos",
+						"9999"
+					]
+				},
+				"description": "Intenta buscar un ID que no existe en la BD. Retorna 404 Not Found."
+			},
+			"response": []
+		},
+		{
+			"name": "3. POST - Crear nuevo producto (201 Created)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Audífonos Bluetooth Noise Cancelling\",\n    \"descripcion\": \"Cancelación activa de ruido, batería de 30 horas, audio Hi-Res\",\n    \"precio\": 1899.00,\n    \"stock\": 15,\n    \"categoria\": \"Audio\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/productos",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"productos"
+					]
+				},
+				"description": "Crea un nuevo registro en JSON Body procesado por ORM. Retorna 201 Created."
+			},
+			"response": []
+		},
+		{
+			"name": "3.1 POST - Validación fallida (400 Bad Request)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/productos",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"productos"
+					]
+				},
+				"description": "Envía campos incompletos para activar el validador. Retorna 400 Bad Request."
+			},
+			"response": []
+		},
+		{
+			"name": "4. PUT - Actualizar producto (200 OK)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Laptop Gamer Pro 16 (Edición Especial)\",\n    \"precio\": 25999.00,\n    \"stock\": 8\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/productos/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"productos",
+						"1"
+					]
+				},
+				"description": "Actualiza registro existente mediante JSON Body e ID en URL. Retorna 200 OK."
+			},
+			"response": []
+		},
+		{
+			"name": "5. DELETE - Eliminar producto (200 OK)",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/v1/productos/3",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"productos",
+						"3"
+					]
+				},
+				"description": "Elimina un registro por ID usando el ORM. Retorna 200 OK."
+			},
+			"response": []
+		}
+	]
+}

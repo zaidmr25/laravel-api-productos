@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechStore - Panel de Control & Catálogo</title>
+    <title>SuspiroShop - Panel de Control & Catálogo</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -32,12 +32,12 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xl shadow-md">
-                    <i class="fa-solid fa-boxes-stacked"></i>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    <i class="fa-solid fa-bag-shopping"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-bold text-slate-900 leading-tight">TechStore App</h1>
-                    <p class="text-xs text-slate-500">Panel Web MVC + ORM API</p>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">SuspiroShop</h1>
+                    <p class="text-xs text-slate-500">Tienda &bull; Panel Web MVC</p>
                 </div>
             </div>
 
@@ -183,7 +183,7 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
-        <p>TechStore API &bull; Arquitectura MVC con Eloquent ORM &bull; Desplegado en Oracle Cloud (OCI)</p>
+        <p>SuspiroShop API &bull; Arquitectura MVC con Eloquent ORM &bull; Desplegado en Oracle Cloud (OCI)</p>
     </footer>
 
     <!-- MODAL: Crear / Editar Producto -->

@@ -3,34 +3,31 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Producto extends Model
 {
-    use HasFactory;
-
-    protected $table = 'productos';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
-        'nombre',
-        'descripcion',
-        'precio',
-        'stock',
-        'categoria',
+        'nombre', 'descripcion', 'precio', 'stock',
+        'categoria', 'categoria_id', 'imagen', 'activo',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
     protected $casts = [
-        'precio' => 'decimal:2',
-        'stock' => 'integer',
+        'precio'  => 'decimal:2',
+        'stock'   => 'integer',
+        'activo'  => 'boolean',
     ];
+
+    // Relación N:1 — un producto pertenece a una categoría
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class);
+    }
+
+    // Relación N:N — un producto puede estar en muchos pedidos
+    public function pedidos()
+    {
+        return $this->belongsToMany(Pedido::class, 'pedido_producto')
+                    ->withPivot('cantidad', 'precio_unitario')
+                    ->withTimestamps();
+    }
 }

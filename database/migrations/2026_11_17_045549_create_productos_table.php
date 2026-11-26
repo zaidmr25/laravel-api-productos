@@ -17,7 +17,10 @@ return new class extends Migration
             $table->text('descripcion');
             $table->decimal('precio', 10, 2);
             $table->integer('stock');
-            $table->string('categoria');
+            $table->string('categoria')->nullable(); // se mantiene para compatibilidad API
+            $table->foreignId('categoria_id')->nullable()->constrained('categorias')->onDelete('set null');
+            $table->string('imagen')->nullable();
+            $table->boolean('activo')->default(true);
             $table->timestamps();
         });
     }

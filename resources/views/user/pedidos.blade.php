@@ -1,0 +1,38 @@
+@extends('layouts.app')
+@section('title', 'Mis Pedidos')
+@section('page-title', 'Mis Pedidos')
+
+@section('content')
+<div class="space-y-4">
+    @forelse($pedidos as $pedido)
+    @php $colores = ['pendiente'=>'yellow','procesando'=>'blue','enviado'=>'purple','entregado'=>'green','cancelado'=>'red']; $c = $colores[$pedido->estado] ?? 'gray'; @endphp
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <div class="flex items-center justify-between mb-3">
+            <div>
+                <span class="font-semibold text-gray-800">Pedido #{{ $pedido->id }}</span>
+                <span class="text-xs text-gray-400 ml-3">{{ $pedido->created_at->format('d/m/Y H:i') }}</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="font-bold text-gray-800">${{ number_format($pedido->total, 2) }}</span>
+                <span class="text-xs px-2 py-1 rounded-full bg-{{ $c }}-100 text-{{ $c }}-700 font-medium">{{ ucfirst($pedido->estado) }}</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            @foreach($pedido->productos as $p)
+            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                {{ $p->nombre }} ×{{ $p->pivot->cantidad }}
+            </span>
+            @endforeach
+        </div>
+    </div>
+    @empty
+    <div class="text-center py-16 text-gray-400">
+        <i class="fa-solid fa-bag-shopping text-4xl mb-3"></i>
+        <p>Aún no tienes pedidos</p>
+        <a href="{{ route('user.productos') }}" class="text-rose-500 text-sm hover:underline mt-2 inline-block">Explorar tienda →</a>
+    </div>
+    @endforelse
+
+    {{ $pedidos->links() }}
+</div>
+@endsection

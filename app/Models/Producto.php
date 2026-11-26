@@ -18,9 +18,9 @@ class Producto extends Model
     ];
 
     // Relación N:1 — un producto pertenece a una categoría
-    public function categoria()
+    public function categoriaRelacion()
     {
-        return $this->belongsTo(Categoria::class);
+        return $this->belongsTo(Categoria::class, 'categoria_id');
     }
 
     // Relación N:N — un producto puede estar en muchos pedidos

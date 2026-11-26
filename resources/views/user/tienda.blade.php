@@ -28,10 +28,10 @@
                 <i class="fa-solid fa-box text-gray-300 text-4xl"></i>
             </div>
             <div class="p-4">
-                @if($p->categoria)
+                @if($p->categoriaRelacion)
                 <span class="text-xs font-medium px-2 py-0.5 rounded-full text-white"
-                      style="background-color: {{ $p->categoria->color }}">
-                    {{ $p->categoria->nombre }}
+                      style="background-color: {{ $p->categoriaRelacion->color }}">
+                    {{ $p->categoriaRelacion->nombre }}
                 </span>
                 @endif
                 <h3 class="font-semibold text-gray-800 mt-2 text-sm line-clamp-2">{{ $p->nombre }}</h3>

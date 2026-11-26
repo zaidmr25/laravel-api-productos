@@ -58,10 +58,10 @@
                         <p class="text-xs text-gray-400 mt-0.5 line-clamp-1">{{ $producto->descripcion }}</p>
                     </td>
                     <td class="px-4 py-4">
-                        @if($producto->categoria)
+                        @if($producto->categoriaRelacion)
                             <span class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full font-medium text-white"
-                                  style="background-color: {{ $producto->categoria->color }}">
-                                {{ $producto->categoria->nombre }}
+                                  style="background-color: {{ $producto->categoriaRelacion->color }}">
+                                {{ $producto->categoriaRelacion->nombre }}
                             </span>
                         @else
                             <span class="text-xs text-gray-400">Sin categoría</span>

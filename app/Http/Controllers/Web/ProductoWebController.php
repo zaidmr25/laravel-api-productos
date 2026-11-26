@@ -11,7 +11,7 @@ class ProductoWebController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Producto::with('categoria');
+        $query = Producto::with('categoriaRelacion');
 
         if ($request->filled('buscar')) {
             $query->where('nombre', 'like', '%' . $request->buscar . '%');

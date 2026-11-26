@@ -23,10 +23,15 @@ class UserController extends Controller
 
     public function tienda()
     {
-        $productos  = Producto::with('categoria')
+        $query = Producto::with('categoriaRelacion')
             ->where('activo', true)
-            ->where('stock', '>', 0)
-            ->paginate(12);
+            ->where('stock', '>', 0);
+
+        if (request()->filled('cat')) {
+            $query->where('categoria_id', request('cat'));
+        }
+
+        $productos  = $query->paginate(12)->withQueryString();
         $categorias = Categoria::where('activa', true)->get();
 
         return view('user.tienda', compact('productos', 'categorias'));

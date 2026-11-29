@@ -17,13 +17,23 @@
                 <span class="text-xs px-2 py-1 rounded-full bg-{{ $c }}-100 text-{{ $c }}-700 font-medium">{{ ucfirst($pedido->estado) }}</span>
             </div>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 mb-3">
             @foreach($pedido->productos as $p)
             <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
-                {{ $p->nombre }} ×{{ $p->pivot->cantidad }}
+                {{ $p->nombre }} ×{{ $p->pivot->cantidad }} (${{ number_format($p->pivot->precio_unitario * $p->pivot->cantidad, 2) }})
             </span>
             @endforeach
         </div>
+        @if($pedido->direccion_envio || $pedido->notas)
+        <div class="text-xs text-gray-500 border-t border-gray-100 pt-2 space-y-1">
+            @if($pedido->direccion_envio)
+                <p><i class="fa-solid fa-location-dot mr-1 text-rose-400"></i>{{ $pedido->direccion_envio }}</p>
+            @endif
+            @if($pedido->notas)
+                <p class="whitespace-pre-line"><i class="fa-solid fa-receipt mr-1 text-indigo-400"></i>{{ $pedido->notas }}</p>
+            @endif
+        </div>
+        @endif
     </div>
     @empty
     <div class="text-center py-16 text-gray-400">

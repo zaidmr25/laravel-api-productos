@@ -62,9 +62,21 @@
                        class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 transition {{ request()->routeIs('user.dashboard') ? 'bg-rose-600 !text-white' : '' }}">
                         <i class="fa-solid fa-house w-4"></i> Inicio
                     </a>
+                    @php
+                        $carritoCount = collect(session('carrito', []))->sum('cantidad');
+                    @endphp
                     <a href="{{ route('user.productos') }}"
                        class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 transition {{ request()->routeIs('user.productos') ? 'bg-rose-600 !text-white' : '' }}">
                         <i class="fa-solid fa-store w-4"></i> Tienda
+                    </a>
+                    <a href="{{ route('user.carrito') }}"
+                       class="sidebar-link flex items-center justify-between px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 transition {{ request()->routeIs('user.carrito*') ? 'bg-rose-600 !text-white' : '' }}">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-cart-shopping w-4"></i> Carrito
+                        </span>
+                        @if($carritoCount > 0)
+                            <span class="bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">{{ $carritoCount }}</span>
+                        @endif
                     </a>
                     <a href="{{ route('user.pedidos') }}"
                        class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 transition {{ request()->routeIs('user.pedidos') ? 'bg-rose-600 !text-white' : '' }}">
@@ -107,6 +119,16 @@
         <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
             <h1 class="text-xl font-semibold text-gray-800">@yield('page-title', 'Panel')</h1>
             <div class="flex items-center gap-4 text-sm text-gray-500">
+                @auth
+                    @if(!auth()->user()->isAdmin())
+                        @php $topCarritoCount = collect(session('carrito', []))->sum('cantidad'); @endphp
+                        <a href="{{ route('user.carrito') }}"
+                           class="inline-flex items-center gap-2 bg-rose-50 text-rose-600 hover:bg-rose-100 px-3 py-1.5 rounded-lg font-medium transition">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Carrito ({{ $topCarritoCount }})</span>
+                        </a>
+                    @endif
+                @endauth
                 <span><i class="fa-regular fa-clock mr-1"></i>{{ now()->format('d/m/Y H:i') }}</span>
             </div>
         </header>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Web\AdminController;
 use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\Web\CarritoController;
 use App\Http\Controllers\Web\CategoriaController;
 use App\Http\Controllers\Web\PedidoController;
 use App\Http\Controllers\Web\ProductoWebController;
@@ -56,6 +57,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 Route::prefix('usuario')->name('user.')->middleware('auth')->group(function () {
     Route::get('/dashboard',  [UserController::class, 'dashboard'])->name('dashboard');
     Route::get('/tienda',     [UserController::class, 'tienda'])->name('productos');
+    Route::get('/carrito',                       [CarritoController::class, 'index'])->name('carrito');
+    Route::post('/carrito/agregar/{producto}',   [CarritoController::class, 'agregar'])->name('carrito.agregar');
+    Route::patch('/carrito/actualizar/{producto}', [CarritoController::class, 'actualizar'])->name('carrito.actualizar');
+    Route::delete('/carrito/eliminar/{producto}', [CarritoController::class, 'eliminar'])->name('carrito.eliminar');
+    Route::post('/carrito/pagar',                [CarritoController::class, 'pagar'])->name('carrito.pagar');
     Route::get('/pedidos',    [PedidoController::class, 'misPedidos'])->name('pedidos');
     Route::get('/perfil',     [UserController::class, 'perfil'])->name('perfil');
     Route::post('/perfil',    [UserController::class, 'actualizarPerfil'])->name('perfil.update');

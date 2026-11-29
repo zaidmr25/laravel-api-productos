@@ -31,6 +31,10 @@ class UserController extends Controller
             $query->where('categoria_id', request('cat'));
         }
 
+        if (request()->filled('buscar')) {
+            $query->where('nombre', 'like', '%' . request('buscar') . '%');
+        }
+
         $productos  = $query->paginate(12)->withQueryString();
         $categorias = Categoria::where('activa', true)->get();
 

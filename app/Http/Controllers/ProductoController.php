@@ -17,7 +17,7 @@ class ProductoController extends Controller
     public function index()
     {
         try {
-            $productos = Producto::all();
+            $productos = Producto::with('categoriaRelacion')->orderBy('id', 'desc')->get();
             return response()->json([
                 'status' => 'success',
                 'message' => 'Lista de productos obtenida correctamente',
